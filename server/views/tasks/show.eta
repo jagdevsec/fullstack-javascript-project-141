@@ -10,6 +10,12 @@
     <dd><%= it.getFullName(it.task.creator) %></dd>
     <dt class="font-medium"><%= it.t('views.tasks.executor') %></dt>
     <dd><%= it.task.executor ? it.getFullName(it.task.executor) : '' %></dd>
+    <dt class="font-medium"><%= it.t('views.tasks.labels') %></dt>
+    <dd class="flex flex-wrap gap-2">
+      <% it.task.labels.forEach((label) => { %>
+      <span class="rounded bg-gray-200 px-2 py-1 text-sm text-gray-800"><%= label.name %></span>
+      <% }) %>
+    </dd>
     <dt class="font-medium"><%= it.t('views.tasks.createdAt') %></dt>
     <dd><%= it.formatDate(it.task.createdAt) %></dd>
   </dl>

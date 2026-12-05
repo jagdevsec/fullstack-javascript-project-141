@@ -12,6 +12,7 @@ export default {
       },
       tasks: {
         executorMissing: 'El usuario seleccionado no existe',
+        labelsMissing: 'Alguna de las etiquetas seleccionadas no existe',
       },
     },
     flash: {
@@ -67,6 +68,20 @@ export default {
           forbidden: 'Solo el autor puede eliminar esta tarea',
         },
       },
+      labels: {
+        create: {
+          error: 'No se pudo crear la etiqueta',
+          success: 'Etiqueta creada con éxito',
+        },
+        update: {
+          error: 'No se pudo actualizar la etiqueta',
+          success: 'Etiqueta actualizada con éxito',
+        },
+        delete: {
+          error: 'No se pudo eliminar la etiqueta',
+          success: 'Etiqueta eliminada con éxito',
+        },
+      },
       authError: '¡Acceso denegado! Por favor, inicia sesión.',
     },
     layouts: {
@@ -74,6 +89,7 @@ export default {
         users: 'Usuarios',
         statuses: 'Estados',
         tasks: 'Tareas',
+        labels: 'Etiquetas',
         signIn: 'Iniciar sesión',
         signUp: 'Registrarse',
         signOut: 'Cerrar sesión',
@@ -132,6 +148,7 @@ export default {
         status: 'Estado',
         creator: 'Autor',
         executor: 'Ejecutor',
+        labels: 'Etiquetas',
         createdAt: 'Fecha de creación',
         actions: 'Acciones',
         newLink: 'Crear tarea',
@@ -143,6 +160,23 @@ export default {
         },
         edit: {
           title: 'Editar tarea',
+          submit: 'Actualizar',
+        },
+      },
+      labels: {
+        id: 'ID',
+        name: 'Nombre',
+        createdAt: 'Fecha de creación',
+        actions: 'Acciones',
+        newLink: 'Crear etiqueta',
+        editLink: 'Actualizar',
+        deleteButton: 'Eliminar',
+        new: {
+          title: 'Crear etiqueta',
+          submit: 'Crear',
+        },
+        edit: {
+          title: 'Editar etiqueta',
           submit: 'Actualizar',
         },
       },

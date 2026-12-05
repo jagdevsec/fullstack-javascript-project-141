@@ -1,0 +1,1 @@
+<%~ include("../mixins/input", { entity: it.label, propertyName: 'name', label: it.t('views.labels.name'), errors: it.errors, type: 'text', _: it._ }) %>

@@ -12,6 +12,7 @@ export default {
       },
       tasks: {
         executorMissing: 'The selected user does not exist',
+        labelsMissing: 'Some of the selected labels do not exist',
       },
     },
     flash: {
@@ -67,6 +68,20 @@ export default {
           forbidden: 'Only the author can delete this task',
         },
       },
+      labels: {
+        create: {
+          error: 'Failed to create label',
+          success: 'Label created successfully',
+        },
+        update: {
+          error: 'Failed to update label',
+          success: 'Label updated successfully',
+        },
+        delete: {
+          error: 'Failed to delete label',
+          success: 'Label deleted successfully',
+        },
+      },
       authError: 'Access denied! Please login',
     },
     layouts: {
@@ -74,6 +89,7 @@ export default {
         users: 'Users',
         statuses: 'Statuses',
         tasks: 'Tasks',
+        labels: 'Labels',
         signIn: 'Login',
         signUp: 'Register',
         signOut: 'Logout',
@@ -132,6 +148,7 @@ export default {
         status: 'Status',
         creator: 'Author',
         executor: 'Executor',
+        labels: 'Labels',
         createdAt: 'Created at',
         actions: 'Actions',
         newLink: 'Create task',
@@ -143,6 +160,23 @@ export default {
         },
         edit: {
           title: 'Edit task',
+          submit: 'Update',
+        },
+      },
+      labels: {
+        id: 'ID',
+        name: 'Name',
+        createdAt: 'Created at',
+        actions: 'Actions',
+        newLink: 'Create label',
+        editLink: 'Edit',
+        deleteButton: 'Delete',
+        new: {
+          title: 'Create label',
+          submit: 'Create',
+        },
+        edit: {
+          title: 'Edit label',
           submit: 'Update',
         },
       },

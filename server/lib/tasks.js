@@ -1,9 +1,10 @@
 // @ts-check
 
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import i18next from 'i18next';
-import { taskStatuses, tasks, users } from '../db/schema.js';
+import _ from 'lodash';
+import { labels, taskLabels, taskStatuses, tasks, users } from '../db/schema.js';
 import { findById as findStatusById } from './statuses.js';
 import { findById as findUserById } from './users.js';
 
@@ -24,21 +25,52 @@ const selectWithRelations = (db) =>
     .innerJoin(creators, eq(tasks.creatorId, creators.id))
     .leftJoin(executors, eq(tasks.executorId, executors.id));
 
-const flatten = ({ task, status, creator, executor }) => ({ ...task, status, creator, executor });
+// Agrega a cada tarea la lista de sus etiquetas, con una sola consulta para todas.
+const withLabels = async (db, rows) => {
+  const ids = rows.map(({ task }) => task.id);
+  const links =
+    ids.length === 0
+      ? []
+      : await db
+          .select({ taskId: taskLabels.taskId, label: labels })
+          .from(taskLabels)
+          .innerJoin(labels, eq(taskLabels.labelId, labels.id))
+          .where(inArray(taskLabels.taskId, ids))
+          .orderBy(labels.id);
+  const labelsByTask = _.groupBy(links, 'taskId');
+
+  return rows.map(({ task, status, creator, executor }) => ({
+    ...task,
+    status,
+    creator,
+    executor,
+    labels: (labelsByTask[task.id] ?? []).map(({ label }) => label),
+  }));
+};
 
 export const findAll = async (db) => {
   const rows = await selectWithRelations(db).orderBy(tasks.id);
-  return rows.map(flatten);
+  return withLabels(db, rows);
 };
 
 export const findById = async (db, id) => {
-  const [row] = await selectWithRelations(db).where(eq(tasks.id, id));
-  return row ? flatten(row) : undefined;
+  const rows = await selectWithRelations(db).where(eq(tasks.id, id));
+  const [task] = await withLabels(db, rows);
+  return task;
 };
 
 export const findByName = async (db, name) => {
   const [task] = await db.select().from(tasks).where(eq(tasks.name, name));
   return task;
+};
+
+export const findLabelIds = async (db, taskId) => {
+  const rows = await db
+    .select({ labelId: taskLabels.labelId })
+    .from(taskLabels)
+    .where(eq(taskLabels.taskId, taskId))
+    .orderBy(taskLabels.labelId);
+  return rows.map(({ labelId }) => labelId);
 };
 
 // Los ids llegan del formulario como texto; una opción vacía significa «sin valor».
@@ -47,12 +79,21 @@ const toId = (value) => {
   return value === '' || value === undefined || value === null || !Number.isInteger(id) ? null : id;
 };
 
+// Un select multiple manda un valor suelto si se elige una sola opción.
+const toIds = (value) => {
+  const ids = _.castArray(value ?? [])
+    .map(toId)
+    .filter((id) => id !== null);
+  return _.uniq(ids);
+};
+
 // Solo los campos que se rellenan en el formulario.
 export const normalize = (data) => ({
   name: String(data?.name ?? '').trim(),
   description: String(data?.description ?? '').trim(),
   statusId: toId(data?.statusId),
   executorId: toId(data?.executorId),
+  labels: toIds(data?.labels),
 });
 
 const toRow = ({ name, description, statusId, executorId }) => ({
@@ -62,15 +103,34 @@ const toRow = ({ name, description, statusId, executorId }) => ({
   executorId,
 });
 
+const linkLabels = async (tx, taskId, labelIds) => {
+  if (labelIds.length > 0) {
+    await tx.insert(taskLabels).values(labelIds.map((labelId) => ({ taskId, labelId })));
+  }
+};
+
+// La tarea y sus etiquetas se guardan juntas: o todo o nada.
 export const create = (db, data, creatorId) =>
-  db.insert(tasks).values({ ...toRow(data), creatorId });
+  db.transaction(async (tx) => {
+    const [{ id }] = await tx
+      .insert(tasks)
+      .values({ ...toRow(data), creatorId })
+      .returning({ id: tasks.id });
+    await linkLabels(tx, id, data.labels);
+    return id;
+  });
 
 export const update = (db, id, data) =>
-  db
-    .update(tasks)
-    .set({ ...toRow(data), updatedAt: new Date() })
-    .where(eq(tasks.id, id));
+  db.transaction(async (tx) => {
+    await tx
+      .update(tasks)
+      .set({ ...toRow(data), updatedAt: new Date() })
+      .where(eq(tasks.id, id));
+    await tx.delete(taskLabels).where(eq(taskLabels.taskId, id));
+    await linkLabels(tx, id, data.labels);
+  });
 
+// Las filas de task_labels se borran en cascada desde la base.
 export const remove = (db, id) => db.delete(tasks).where(eq(tasks.id, id));
 
 /**
@@ -92,6 +152,16 @@ export const validate = async (db, data) => {
 
   if (data.executorId !== null && !(await findUserById(db, data.executorId))) {
     errors.executorId = [{ message: i18next.t('validation.tasks.executorMissing') }];
+  }
+
+  if (data.labels.length > 0) {
+    const found = await db
+      .select({ id: labels.id })
+      .from(labels)
+      .where(inArray(labels.id, data.labels));
+    if (found.length !== data.labels.length) {
+      errors.labels = [{ message: i18next.t('validation.tasks.labelsMissing') }];
+    }
   }
 
   return errors;

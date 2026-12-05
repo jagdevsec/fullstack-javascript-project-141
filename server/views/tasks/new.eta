@@ -1,0 +1,7 @@
+<% layout("../layouts/application", { header: it.t('views.tasks.new.title') }) %>
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <form action="<%= it.route('tasks') %>" method="post">
+    <%~ include("./_fields", { task: it.task, statuses: it.statuses, users: it.users, errors: it.errors, t: it.t, getFullName: it.getFullName, _: it._ }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.tasks.new.submit') }) %>
+  </form>
+</div>

@@ -28,7 +28,7 @@
   },
   "statuses": {
     "existing": {
-      "name": "nuevo"
+      "name": "terminado"
     },
     "new": {
       "name": "archivado"
@@ -38,6 +38,31 @@
     },
     "invalid": {
       "name": "  "
+    },
+    "inUse": {
+      "name": "nuevo"
+    }
+  },
+  "tasks": {
+    "existing": {
+      "name": "Preparar la demo"
+    },
+    "new": {
+      "name": "Escribir pruebas",
+      "description": "Cubrir el CRUD de tareas",
+      "statusName": "en pruebas",
+      "executorEmail": "nona_murray@yahoo.com"
+    },
+    "updated": {
+      "name": "Escribir más pruebas",
+      "description": "",
+      "statusName": "terminado"
+    },
+    "invalid": {
+      "name": "",
+      "description": "",
+      "statusId": "",
+      "executorId": ""
     }
   }
 }

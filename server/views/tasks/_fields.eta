@@ -1,0 +1,8 @@
+<%
+  const statusOptions = it.statuses.map((status) => ({ value: status.id, label: status.name }));
+  const userOptions = it.users.map((user) => ({ value: user.id, label: it.getFullName(user) }));
+%>
+<%~ include("../mixins/input", { entity: it.task, propertyName: 'name', label: it.t('views.tasks.name'), errors: it.errors, type: 'text', _: it._ }) %>
+<%~ include("../mixins/textarea", { entity: it.task, propertyName: 'description', label: it.t('views.tasks.description'), errors: it.errors, _: it._ }) %>
+<%~ include("../mixins/select", { entity: it.task, propertyName: 'statusId', label: it.t('views.tasks.status'), errors: it.errors, options: statusOptions, _: it._ }) %>
+<%~ include("../mixins/select", { entity: it.task, propertyName: 'executorId', label: it.t('views.tasks.executor'), errors: it.errors, options: userOptions, _: it._ }) %>

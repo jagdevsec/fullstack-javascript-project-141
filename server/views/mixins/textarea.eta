@@ -1,0 +1,18 @@
+<%
+  const propertyErrors = it._.get(it.errors ?? {}, it.propertyName);
+  const hasError = !it._.isEmpty(propertyErrors);
+  const inputId = `data_${it.propertyName}`;
+  const border = hasError ? 'border-red-500' : 'border-gray-300';
+%>
+<div class="mb-4">
+  <label class="mb-1 block font-medium" for="<%= inputId %>"><%= it.label ?? it.propertyName %></label>
+  <textarea
+    class="w-full rounded <%= border %>"
+    id="<%= inputId %>"
+    name="data[<%= it.propertyName %>]"
+    rows="<%= it.rows ?? 4 %>"
+  ><%= it._.get(it.entity, it.propertyName) ?? '' %></textarea>
+  <% if (hasError) { %>
+  <div class="mt-1 text-sm text-red-600"><%= propertyErrors.map(({ message }) => message).join('. ') %></div>
+  <% } %>
+</div>

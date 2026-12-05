@@ -7,23 +7,37 @@ En la práctica aprenderás sobre diseño de bases de datos, PaaS, monitoreo de 
 Proyecto de aprendizaje de Códica: https://app.codica.la/programs/fullstack-javascript
 Así debería funcionar: https://files.hexlet.app/a/s44d43
 
+**Demo:** https://fullstack-javascript-project-141-saxq.onrender.com/
 
 ## Stack
 
-- JavaScript
+- JavaScript, Node.js
+- Fastify, Eta, Tailwind CSS, Vite
+- Drizzle ORM, PostgreSQL (PGlite en local)
+- Render (despliegue con Docker)
 
 ## Instalación
-
-<!-- Describa la instalación: clonación, dependencias, variables de entorno -->
 
 ```bash
 git clone https://github.com/jagdevsec/fullstack-javascript-project-141.git
 cd fullstack-javascript-project-141
+cp .env.example .env
+make setup
 ```
+
+Variables de entorno:
+
+- `SESSION_KEY`: clave de sesión (64 caracteres hexadecimales). Se genera con
+  `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+- `DATABASE_URL`: cadena de conexión a PostgreSQL. Si no está definida, se usa PGlite en `.pglite/`.
 
 ## Uso
 
-<!-- Agregue ejemplos de ejecución y una grabación de asciinema: esto es lo que miran los empleadores -->
+```bash
+make start   # servidor en http://localhost:3000
+make lint
+make test
+```
 
 ---
 

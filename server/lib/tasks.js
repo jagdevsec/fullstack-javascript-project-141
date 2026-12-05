@@ -1,6 +1,6 @@
 // @ts-check
 
-import { eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import i18next from 'i18next';
 import _ from 'lodash';
@@ -48,8 +48,43 @@ const withLabels = async (db, rows) => {
   }));
 };
 
-export const findAll = async (db) => {
-  const rows = await selectWithRelations(db).orderBy(tasks.id);
+/**
+ * Lee el filtro de la query string de /tasks. Los valores vacíos o no numéricos se ignoran.
+ * @param {Record<string, any>} [query]
+ * @param {number | null} [currentUserId]
+ */
+export const parseFilter = (query = {}, currentUserId = null) => ({
+  status: toId(query.status),
+  executor: toId(query.executor),
+  label: toId(query.label),
+  isCreatorUser: Boolean(query.isCreatorUser) && currentUserId !== null,
+  currentUserId,
+});
+
+// Cada parte del filtro que tiene valor se convierte en una condición; se combinan con AND.
+const buildConditions = (db, filter) =>
+  [
+    filter.status !== null && eq(tasks.statusId, filter.status),
+    filter.executor !== null && eq(tasks.executorId, filter.executor),
+    filter.label !== null &&
+      inArray(
+        tasks.id,
+        db
+          .select({ taskId: taskLabels.taskId })
+          .from(taskLabels)
+          .where(eq(taskLabels.labelId, filter.label)),
+      ),
+    filter.isCreatorUser && eq(tasks.creatorId, filter.currentUserId),
+  ].filter(Boolean);
+
+/**
+ * @param {any} db
+ * @param {ReturnType<typeof parseFilter>} [filter]
+ */
+export const findAll = async (db, filter = parseFilter()) => {
+  const rows = await selectWithRelations(db)
+    .where(and(...buildConditions(db, filter)))
+    .orderBy(tasks.id);
   return withLabels(db, rows);
 };
 

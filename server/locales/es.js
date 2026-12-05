@@ -152,6 +152,13 @@ export default {
         createdAt: 'Fecha de creación',
         actions: 'Acciones',
         newLink: 'Crear tarea',
+        filter: {
+          status: 'Estado',
+          executor: 'Ejecutor',
+          label: 'Etiqueta',
+          isCreatorUser: 'Solo mis tareas',
+          submit: 'Mostrar',
+        },
         editLink: 'Actualizar',
         deleteButton: 'Eliminar',
         new: {

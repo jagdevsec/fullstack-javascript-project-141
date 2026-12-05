@@ -74,6 +74,79 @@ describe('test tasks CRUD', () => {
     expect(response.body).toContain('Elbert Abshire');
   });
 
+  describe('filter', () => {
+    const otherTaskName = 'Actualizar dependencias';
+
+    const getIndex = (query) =>
+      app.inject({
+        method: 'GET',
+        url: app.reverse('tasks'),
+        query,
+        cookies,
+      });
+
+    it('shows the filter form', async () => {
+      const response = await getIndex({});
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toContain('name="status"');
+      expect(response.body).toContain('name="executor"');
+      expect(response.body).toContain('name="label"');
+      expect(response.body).toContain('name="isCreatorUser"');
+    });
+
+    it('by status', async () => {
+      const status = await findStatusByName(app.db, 'en progreso');
+      const response = await getIndex({ status: String(status.id) });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toContain(otherTaskName);
+      expect(response.body).not.toContain(existingTask.name);
+    });
+
+    it('by executor', async () => {
+      const executor = await findByEmail(app.db, 'nona_murray@yahoo.com');
+      const response = await getIndex({ executor: String(executor.id) });
+
+      expect(response.body).toContain(existingTask.name);
+      expect(response.body).not.toContain(otherTaskName);
+    });
+
+    it('by label', async () => {
+      const label = await findLabelByName(app.db, 'error');
+      const response = await getIndex({ label: String(label.id) });
+
+      expect(response.body).toContain(existingTask.name);
+      expect(response.body).not.toContain(otherTaskName);
+    });
+
+    it('only my tasks', async () => {
+      const ownTask = await createOwnTask();
+      const response = await getIndex({ isCreatorUser: 'on' });
+
+      expect(response.body).toContain(ownTask.name);
+      expect(response.body).not.toContain(existingTask.name);
+      expect(response.body).not.toContain(otherTaskName);
+    });
+
+    it('combines conditions', async () => {
+      const status = await findStatusByName(app.db, 'nuevo');
+      const label = await findLabelByName(app.db, 'documentación');
+      const response = await getIndex({ status: String(status.id), label: String(label.id) });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).not.toContain(existingTask.name);
+      expect(response.body).not.toContain(otherTaskName);
+    });
+
+    it('ignores empty values', async () => {
+      const response = await getIndex({ status: '', executor: '', label: '' });
+
+      expect(response.body).toContain(existingTask.name);
+      expect(response.body).toContain(otherTaskName);
+    });
+  });
+
   it('index as guest', async () => {
     const response = await app.inject({
       method: 'GET',

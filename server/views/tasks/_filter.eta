@@ -1,0 +1,41 @@
+<%
+  const selects = [
+    {
+      name: 'status',
+      label: it.t('views.tasks.filter.status'),
+      options: it.statuses.map((status) => ({ value: status.id, label: status.name })),
+    },
+    {
+      name: 'executor',
+      label: it.t('views.tasks.filter.executor'),
+      options: it.users.map((user) => ({ value: user.id, label: it.getFullName(user) })),
+    },
+    {
+      name: 'label',
+      label: it.t('views.tasks.filter.label'),
+      options: it.labels.map((label) => ({ value: label.id, label: label.name })),
+    },
+  ];
+%>
+<form class="mt-5 rounded bg-white p-4 shadow-sm" action="<%= it.route('tasks') %>" method="get">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <% selects.forEach(({ name, label, options }) => { %>
+    <div>
+      <label class="mb-1 block font-medium" for="data_<%= name %>"><%= label %></label>
+      <select class="w-full rounded border-gray-300" id="data_<%= name %>" name="<%= name %>">
+        <option value=""></option>
+        <% options.forEach((option) => { %>
+        <option value="<%= option.value %>"<%= option.value === it.filter[name] ? ' selected' : '' %>><%= option.label %></option>
+        <% }) %>
+      </select>
+    </div>
+    <% }) %>
+  </div>
+  <div class="mt-4 flex flex-wrap items-center gap-4">
+    <div class="flex items-center gap-2">
+      <input class="rounded border-gray-300" id="data_isCreatorUser" name="isCreatorUser" type="checkbox"<%= it.filter.isCreatorUser ? ' checked' : '' %>>
+      <label for="data_isCreatorUser"><%= it.t('views.tasks.filter.isCreatorUser') %></label>
+    </div>
+    <input class="cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700" type="submit" value="<%= it.t('views.tasks.filter.submit') %>">
+  </div>
+</form>

@@ -1,5 +1,6 @@
 <% layout("../layouts/application") %>
 <a class="mt-5 inline-block rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700" href="<%= it.route('newTask') %>"><%= it.t('views.tasks.newLink') %></a>
+<%~ include("./_filter", { filter: it.filter, statuses: it.statuses, users: it.users, labels: it.labels, t: it.t, route: it.route, getFullName: it.getFullName }) %>
 <div class="overflow-x-auto">
 <table class="mt-5 w-full bg-white text-left">
   <thead>

@@ -1,5 +1,8 @@
 // @ts-check
 
+// Primero el recolector de errores, para que Sentry se inicialice antes que el resto.
+import { setUpErrorTracking } from './lib/errorTracking.js';
+
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fastifyStatic from '@fastify/static';
@@ -83,6 +86,7 @@ const setUpDatabase = (app) => {
 };
 
 const registerPlugins = async (app) => {
+  setUpErrorTracking(app);
   setUpDatabase(app);
   await app.register(fastifySensible);
   await app.register(fastifyReverseRoutes);

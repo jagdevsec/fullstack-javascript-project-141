@@ -7,6 +7,7 @@ export default {
       required: 'No debe estar vacío',
       users: {
         emailTaken: 'Este correo electrónico ya está registrado',
+        emailFormat: 'Debe ser un correo electrónico válido',
         passwordLength: 'No menos de 3 caracteres',
       },
     },
@@ -25,6 +26,15 @@ export default {
           error: 'No se pudo registrar el usuario',
           success: 'Usuario registrado con éxito',
         },
+        update: {
+          error: 'No se pudo actualizar el usuario',
+          success: 'Usuario actualizado con éxito',
+        },
+        delete: {
+          error: 'No se pudo eliminar el usuario',
+          success: 'Usuario eliminado con éxito',
+        },
+        forbidden: 'No puedes editar o eliminar a otro usuario',
       },
       authError: '¡Acceso denegado! Por favor, inicia sesión.',
     },
@@ -47,12 +57,22 @@ export default {
       },
       users: {
         id: 'ID',
+        fullName: 'Nombre completo',
+        firstName: 'Nombre',
+        lastName: 'Apellido',
         email: 'Correo electrónico',
         password: 'Contraseña',
         createdAt: 'Fecha de creación',
+        actions: 'Acciones',
+        editLink: 'Actualizar',
+        deleteButton: 'Eliminar',
         new: {
           submit: 'Guardar',
           signUp: 'Registrarse',
+        },
+        edit: {
+          title: 'Editar usuario',
+          submit: 'Actualizar',
         },
       },
       welcome: {

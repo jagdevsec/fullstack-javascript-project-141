@@ -4,16 +4,30 @@
   <thead>
     <tr>
       <th class="px-3 py-3"><%= it.t('views.users.id') %></th>
+      <th class="px-3 py-3"><%= it.t('views.users.fullName') %></th>
       <th class="px-3 py-3"><%= it.t('views.users.email') %></th>
       <th class="px-3 py-3"><%= it.t('views.users.createdAt') %></th>
+      <th class="px-3 py-3"><%= it.t('views.users.actions') %></th>
     </tr>
   </thead>
   <tbody>
     <% it.users.forEach((user) => { %>
     <tr class="odd:bg-gray-50">
       <td class="px-3 py-2"><%= user.id %></td>
+      <td class="px-3 py-2"><%= it.getFullName(user) %></td>
       <td class="px-3 py-2"><%= user.email %></td>
       <td class="px-3 py-2"><%= it.formatDate(user.createdAt) %></td>
+      <td class="px-3 py-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="text-blue-600 hover:underline" href="<%= it.route('editUser', { id: user.id }) %>"><%= it.t('views.users.editLink') %></a>
+          <%~ include("../mixins/buttonTo", {
+            action: it.route('user', { id: user.id }),
+            method: 'delete',
+            class: 'cursor-pointer text-red-600 hover:underline',
+            value: it.t('views.users.deleteButton'),
+          }) %>
+        </div>
+      </td>
     </tr>
     <% }) %>
   </tbody>

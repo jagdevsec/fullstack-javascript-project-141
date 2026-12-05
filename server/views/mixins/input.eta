@@ -5,7 +5,7 @@
   const border = hasError ? 'border-red-500' : 'border-gray-300';
 %>
 <div class="mb-4">
-  <label class="mb-1 block font-medium" for="<%= inputId %>"><%= it.propertyName %></label>
+  <label class="mb-1 block font-medium" for="<%= inputId %>"><%= it.label ?? it.propertyName %></label>
   <input
     class="w-full rounded <%= border %>"
     id="<%= inputId %>"

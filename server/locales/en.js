@@ -2,7 +2,7 @@
 
 export default {
   translation: {
-    appName: 'Fastify Boilerplate',
+    appName: 'Task Manager',
     validation: {
       required: 'Must not be empty',
       users: {
@@ -40,12 +40,15 @@ export default {
       session: {
         new: {
           signIn: 'Login',
+          email: 'Email',
+          password: 'Password',
           submit: 'Login',
         },
       },
       users: {
         id: 'ID',
         email: 'Email',
+        password: 'Password',
         createdAt: 'Created at',
         new: {
           submit: 'Register',

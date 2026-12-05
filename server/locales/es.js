@@ -2,7 +2,7 @@
 
 export default {
   translation: {
-    appName: 'Plantilla Fastify',
+    appName: 'Gestor de Tareas',
     validation: {
       required: 'No debe estar vacío',
       users: {
@@ -40,12 +40,15 @@ export default {
       session: {
         new: {
           signIn: 'Iniciar sesión',
+          email: 'Correo electrónico',
+          password: 'Contraseña',
           submit: 'Entrar',
         },
       },
       users: {
         id: 'ID',
         email: 'Correo electrónico',
+        password: 'Contraseña',
         createdAt: 'Fecha de creación',
         new: {
           submit: 'Guardar',

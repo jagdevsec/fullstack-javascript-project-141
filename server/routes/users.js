@@ -3,20 +3,12 @@
 import _ from 'lodash';
 import i18next from 'i18next';
 import { create, findAll, normalize, remove, update, validate } from '../lib/users.js';
+import { requireSignedIn } from '../lib/guards.js';
 
 // Lo que se vuelve a mostrar en el formulario: nunca la contraseña.
 const toFormValues = (data) => _.omit(data, ['password', 'passwordDigest']);
 
 export default (app) => {
-  // Solo para usuarios con sesión iniciada.
-  const requireSignedIn = async (req, reply) => {
-    if (!req.isAuthenticated()) {
-      req.flash('error', i18next.t('flash.authError'));
-      return reply.redirect(app.reverse('root'));
-    }
-    return undefined;
-  };
-
   // Un usuario solo puede editar o eliminar su propia cuenta.
   const requireSameUser = async (req, reply) => {
     if (Number(req.params.id) !== req.user.id) {
@@ -26,7 +18,7 @@ export default (app) => {
     return undefined;
   };
 
-  const ownAccountOnly = { preHandler: [requireSignedIn, requireSameUser] };
+  const ownAccountOnly = { preHandler: [requireSignedIn(app), requireSameUser] };
 
   app
     .get('/users', { name: 'users' }, async (_req, reply) => {

@@ -3,7 +3,7 @@
 import { URL } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import { users } from '../../server/db/schema.js';
+import { taskStatuses, users } from '../../server/db/schema.js';
 
 const getFixturePath = (filename) => path.join('..', '..', '__fixtures__', filename);
 const readFixture = (filename) =>
@@ -15,10 +15,12 @@ export const getTestData = () => getFixtureData('testData.json');
 export const prepareData = async (app) => {
   // tomamos los datos de las fixtures y llenamos la base
   await app.db.insert(users).values(getFixtureData('users.json'));
+  await app.db.insert(taskStatuses).values(getFixtureData('statuses.json'));
 };
 
 // Deja la base como al principio, para que las pruebas no dependan unas de otras.
 export const resetData = async (app) => {
+  await app.db.delete(taskStatuses);
   await app.db.delete(users);
   await prepareData(app);
 };

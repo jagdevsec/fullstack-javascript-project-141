@@ -1,0 +1,19 @@
+<%
+  const propertyErrors = it._.get(it.errors ?? {}, it.propertyName);
+  const hasError = !it._.isEmpty(propertyErrors);
+  const inputId = `data_${it.propertyName}`;
+  const border = hasError ? 'border-red-500' : 'border-gray-300';
+  const current = String(it._.get(it.entity, it.propertyName) ?? '');
+%>
+<div class="mb-4">
+  <label class="mb-1 block font-medium" for="<%= inputId %>"><%= it.label ?? it.propertyName %></label>
+  <select class="w-full rounded <%= border %>" id="<%= inputId %>" name="data[<%= it.propertyName %>]">
+    <option value=""></option>
+    <% it.options.forEach(({ value, label }) => { %>
+    <option value="<%= value %>"<%= String(value) === current ? ' selected' : '' %>><%= label %></option>
+    <% }) %>
+  </select>
+  <% if (hasError) { %>
+  <div class="mt-1 text-sm text-red-600"><%= propertyErrors.map(({ message }) => message).join('. ') %></div>
+  <% } %>
+</div>

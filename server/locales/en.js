@@ -10,6 +10,9 @@ export default {
         emailFormat: 'Must be a valid email',
         passwordLength: 'Must be at least 3 characters',
       },
+      tasks: {
+        executorMissing: 'The selected user does not exist',
+      },
     },
     flash: {
       session: {
@@ -50,12 +53,27 @@ export default {
           success: 'Status deleted successfully',
         },
       },
+      tasks: {
+        create: {
+          error: 'Failed to create task',
+          success: 'Task created successfully',
+        },
+        update: {
+          error: 'Failed to update task',
+          success: 'Task updated successfully',
+        },
+        delete: {
+          success: 'Task deleted successfully',
+          forbidden: 'Only the author can delete this task',
+        },
+      },
       authError: 'Access denied! Please login',
     },
     layouts: {
       application: {
         users: 'Users',
         statuses: 'Statuses',
+        tasks: 'Tasks',
         signIn: 'Login',
         signUp: 'Register',
         signOut: 'Logout',
@@ -104,6 +122,27 @@ export default {
         },
         edit: {
           title: 'Edit status',
+          submit: 'Update',
+        },
+      },
+      tasks: {
+        id: 'ID',
+        name: 'Name',
+        description: 'Description',
+        status: 'Status',
+        creator: 'Author',
+        executor: 'Executor',
+        createdAt: 'Created at',
+        actions: 'Actions',
+        newLink: 'Create task',
+        editLink: 'Edit',
+        deleteButton: 'Delete',
+        new: {
+          title: 'Create task',
+          submit: 'Create',
+        },
+        edit: {
+          title: 'Edit task',
           submit: 'Update',
         },
       },

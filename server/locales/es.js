@@ -10,6 +10,9 @@ export default {
         emailFormat: 'Debe ser un correo electrónico válido',
         passwordLength: 'No menos de 3 caracteres',
       },
+      tasks: {
+        executorMissing: 'El usuario seleccionado no existe',
+      },
     },
     flash: {
       session: {
@@ -50,12 +53,27 @@ export default {
           success: 'Estado eliminado con éxito',
         },
       },
+      tasks: {
+        create: {
+          error: 'No se pudo crear la tarea',
+          success: 'Tarea creada con éxito',
+        },
+        update: {
+          error: 'No se pudo actualizar la tarea',
+          success: 'Tarea actualizada con éxito',
+        },
+        delete: {
+          success: 'Tarea eliminada con éxito',
+          forbidden: 'Solo el autor puede eliminar esta tarea',
+        },
+      },
       authError: '¡Acceso denegado! Por favor, inicia sesión.',
     },
     layouts: {
       application: {
         users: 'Usuarios',
         statuses: 'Estados',
+        tasks: 'Tareas',
         signIn: 'Iniciar sesión',
         signUp: 'Registrarse',
         signOut: 'Cerrar sesión',
@@ -104,6 +122,27 @@ export default {
         },
         edit: {
           title: 'Editar estado',
+          submit: 'Actualizar',
+        },
+      },
+      tasks: {
+        id: 'ID',
+        name: 'Nombre',
+        description: 'Descripción',
+        status: 'Estado',
+        creator: 'Autor',
+        executor: 'Ejecutor',
+        createdAt: 'Fecha de creación',
+        actions: 'Acciones',
+        newLink: 'Crear tarea',
+        editLink: 'Actualizar',
+        deleteButton: 'Eliminar',
+        new: {
+          title: 'Crear tarea',
+          submit: 'Crear',
+        },
+        edit: {
+          title: 'Editar tarea',
           submit: 'Actualizar',
         },
       },

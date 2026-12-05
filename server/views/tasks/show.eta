@@ -1,0 +1,25 @@
+<% layout("../layouts/application", { header: it.task.name }) %>
+<div class="rounded bg-white p-8 shadow-sm">
+  <% if (it.task.description) { %>
+  <p class="mb-6 whitespace-pre-line text-gray-700"><%= it.task.description %></p>
+  <% } %>
+  <dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[max-content_1fr]">
+    <dt class="font-medium"><%= it.t('views.tasks.status') %></dt>
+    <dd><span class="rounded bg-blue-100 px-2 py-1 text-sm text-blue-900"><%= it.task.status.name %></span></dd>
+    <dt class="font-medium"><%= it.t('views.tasks.creator') %></dt>
+    <dd><%= it.getFullName(it.task.creator) %></dd>
+    <dt class="font-medium"><%= it.t('views.tasks.executor') %></dt>
+    <dd><%= it.task.executor ? it.getFullName(it.task.executor) : '' %></dd>
+    <dt class="font-medium"><%= it.t('views.tasks.createdAt') %></dt>
+    <dd><%= it.formatDate(it.task.createdAt) %></dd>
+  </dl>
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <a class="text-blue-600 hover:underline" href="<%= it.route('editTask', { id: it.task.id }) %>"><%= it.t('views.tasks.editLink') %></a>
+    <%~ include("../mixins/buttonTo", {
+      action: it.route('task', { id: it.task.id }),
+      method: 'delete',
+      class: 'cursor-pointer text-red-600 hover:underline',
+      value: it.t('views.tasks.deleteButton'),
+    }) %>
+  </div>
+</div>

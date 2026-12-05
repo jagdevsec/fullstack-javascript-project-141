@@ -36,11 +36,26 @@ export default {
         },
         forbidden: 'No puedes editar o eliminar a otro usuario',
       },
+      statuses: {
+        create: {
+          error: 'No se pudo crear el estado',
+          success: 'Estado creado con éxito',
+        },
+        update: {
+          error: 'No se pudo actualizar el estado',
+          success: 'Estado actualizado con éxito',
+        },
+        delete: {
+          error: 'No se pudo eliminar el estado',
+          success: 'Estado eliminado con éxito',
+        },
+      },
       authError: '¡Acceso denegado! Por favor, inicia sesión.',
     },
     layouts: {
       application: {
         users: 'Usuarios',
+        statuses: 'Estados',
         signIn: 'Iniciar sesión',
         signUp: 'Registrarse',
         signOut: 'Cerrar sesión',
@@ -72,6 +87,23 @@ export default {
         },
         edit: {
           title: 'Editar usuario',
+          submit: 'Actualizar',
+        },
+      },
+      statuses: {
+        id: 'ID',
+        name: 'Nombre',
+        createdAt: 'Fecha de creación',
+        actions: 'Acciones',
+        newLink: 'Crear estado',
+        editLink: 'Actualizar',
+        deleteButton: 'Eliminar',
+        new: {
+          title: 'Crear estado',
+          submit: 'Crear',
+        },
+        edit: {
+          title: 'Editar estado',
           submit: 'Actualizar',
         },
       },

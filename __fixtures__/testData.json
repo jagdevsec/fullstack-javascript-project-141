@@ -25,5 +25,19 @@
       "email": "larry.kulas@outlook.com",
       "password": "new-password"
     }
+  },
+  "statuses": {
+    "existing": {
+      "name": "nuevo"
+    },
+    "new": {
+      "name": "archivado"
+    },
+    "updated": {
+      "name": "en revisión"
+    },
+    "invalid": {
+      "name": "  "
+    }
   }
 }

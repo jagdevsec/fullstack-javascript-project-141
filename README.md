@@ -30,6 +30,7 @@ Variables de entorno:
 - `SESSION_KEY`: clave de sesión (64 caracteres hexadecimales). Se genera con
   `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 - `DATABASE_URL`: cadena de conexión a PostgreSQL. Si no está definida, se usa PGlite en `.pglite/`.
+- `SENTRY_DSN`: DSN del proyecto en [Sentry](https://sentry.io). Los errores no controlados del servidor se envían allí. Si no está definida, el recolector no se activa.
 
 ## Uso
 

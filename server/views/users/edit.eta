@@ -1,0 +1,8 @@
+<% layout("../layouts/application", { header: it.t('views.users.edit.title') }) %>
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <form action="<%= it.route('user', { id: it.user.id }) %>" method="post">
+    <input name="_method" type="hidden" value="patch">
+    <%~ include("./_fields", { user: it.user, errors: it.errors, t: it.t, _: it._ }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.users.edit.submit') }) %>
+  </form>
+</div>

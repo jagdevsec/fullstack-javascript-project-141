@@ -16,11 +16,9 @@ export default (app) => {
           return app.httpErrors.internalServerError(err);
         }
         if (!user) {
-          const signInForm = req.body.data;
-          const errors = {
-            email: [{ message: i18next.t('flash.session.create.error') }],
-          };
-          reply.render('session/new', { signInForm, errors });
+          const signInForm = { email: req.body?.data?.email ?? '' };
+          req.flash('error', i18next.t('flash.session.create.error'));
+          reply.render('session/new', { signInForm });
           return reply;
         }
         await req.logIn(user);

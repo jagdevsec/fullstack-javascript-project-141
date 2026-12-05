@@ -1,0 +1,4 @@
+<%~ include("../mixins/input", { entity: it.user, propertyName: 'firstName', label: it.t('views.users.firstName'), errors: it.errors, type: 'text', _: it._ }) %>
+<%~ include("../mixins/input", { entity: it.user, propertyName: 'lastName', label: it.t('views.users.lastName'), errors: it.errors, type: 'text', _: it._ }) %>
+<%~ include("../mixins/input", { entity: it.user, propertyName: 'email', label: it.t('views.users.email'), errors: it.errors, type: 'text', _: it._ }) %>
+<%~ include("../mixins/input", { entity: it.user, propertyName: 'password', label: it.t('views.users.password'), errors: it.errors, type: 'password', _: it._ }) %>

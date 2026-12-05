@@ -4,6 +4,10 @@ import { pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
   id: serial('id').primaryKey(),
+  // El valor por defecto solo sirve para que la migración funcione con filas ya existentes;
+  // la validación exige que el nombre y el apellido no estén vacíos.
+  firstName: text('first_name').notNull().default(''),
+  lastName: text('last_name').notNull().default(''),
   email: text('email').notNull().unique(),
   passwordDigest: text('password_digest').notNull(),
   createdAt: timestamp('created_at').notNull().defaultNow(),

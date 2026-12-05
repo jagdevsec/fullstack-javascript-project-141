@@ -105,6 +105,9 @@ export default {
         },
       },
       users: {
+        index: {
+          title: 'Users',
+        },
         id: 'ID',
         fullName: 'Full name',
         firstName: 'First name',
@@ -125,6 +128,9 @@ export default {
         },
       },
       statuses: {
+        index: {
+          title: 'Statuses',
+        },
         id: 'ID',
         name: 'Name',
         createdAt: 'Created at',
@@ -142,6 +148,9 @@ export default {
         },
       },
       tasks: {
+        index: {
+          title: 'Tasks',
+        },
         id: 'ID',
         name: 'Name',
         description: 'Description',
@@ -171,6 +180,9 @@ export default {
         },
       },
       labels: {
+        index: {
+          title: 'Labels',
+        },
         id: 'ID',
         name: 'Name',
         createdAt: 'Created at',
@@ -189,7 +201,7 @@ export default {
       },
       welcome: {
         index: {
-          hello: 'Hello from Hexlet!',
+          hello: 'Hello!',
           description: 'Online programming school',
           more: 'Learn more',
         },

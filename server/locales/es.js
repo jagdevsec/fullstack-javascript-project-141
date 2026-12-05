@@ -105,6 +105,9 @@ export default {
         },
       },
       users: {
+        index: {
+          title: 'Usuarios',
+        },
         id: 'ID',
         fullName: 'Nombre completo',
         firstName: 'Nombre',
@@ -125,6 +128,9 @@ export default {
         },
       },
       statuses: {
+        index: {
+          title: 'Estados',
+        },
         id: 'ID',
         name: 'Nombre',
         createdAt: 'Fecha de creación',
@@ -142,6 +148,9 @@ export default {
         },
       },
       tasks: {
+        index: {
+          title: 'Tareas',
+        },
         id: 'ID',
         name: 'Nombre',
         description: 'Descripción',
@@ -171,6 +180,9 @@ export default {
         },
       },
       labels: {
+        index: {
+          title: 'Etiquetas',
+        },
         id: 'ID',
         name: 'Nombre',
         createdAt: 'Fecha de creación',
@@ -189,7 +201,7 @@ export default {
       },
       welcome: {
         index: {
-          hello: '¡Hola desde Códica!',
+          hello: '¡Hola!',
           description: 'Cursos prácticos de programación',
           more: 'Saber más',
         },

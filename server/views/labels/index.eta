@@ -1,4 +1,4 @@
-<% layout("../layouts/application") %>
+<% layout("../layouts/application", { header: it.t('views.labels.index.title') }) %>
 <a class="mt-5 inline-block rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700" href="<%= it.route('newLabel') %>"><%= it.t('views.labels.newLink') %></a>
 <div class="overflow-x-auto">
 <table class="mt-5 w-full bg-white text-left">

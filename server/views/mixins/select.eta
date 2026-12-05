@@ -3,14 +3,17 @@
   const hasError = !it._.isEmpty(propertyErrors);
   const inputId = `data_${it.propertyName}`;
   const border = hasError ? 'border-red-500' : 'border-gray-300';
-  const current = String(it._.get(it.entity, it.propertyName) ?? '');
+  // Con multiple el valor es una lista de ids; sin él, un solo id.
+  const selected = it._.castArray(it._.get(it.entity, it.propertyName) ?? []).map(String);
 %>
 <div class="mb-4">
   <label class="mb-1 block font-medium" for="<%= inputId %>"><%= it.label ?? it.propertyName %></label>
-  <select class="w-full rounded <%= border %>" id="<%= inputId %>" name="data[<%= it.propertyName %>]">
+  <select class="w-full rounded <%= border %>" id="<%= inputId %>" name="data[<%= it.propertyName %>]"<%= it.multiple ? ' multiple' : '' %>>
+    <% if (!it.multiple) { %>
     <option value=""></option>
+    <% } %>
     <% it.options.forEach(({ value, label }) => { %>
-    <option value="<%= value %>"<%= String(value) === current ? ' selected' : '' %>><%= label %></option>
+    <option value="<%= value %>"<%= selected.includes(String(value)) ? ' selected' : '' %>><%= label %></option>
     <% }) %>
   </select>
   <% if (hasError) { %>

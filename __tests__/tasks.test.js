@@ -4,7 +4,8 @@ import fastify from 'fastify';
 
 import init from '../server/plugin.js';
 import { runMigrations } from '../server/db/index.js';
-import { findByName } from '../server/lib/tasks.js';
+import { findByName, findLabelIds } from '../server/lib/tasks.js';
+import { findByName as findLabelByName } from '../server/lib/labels.js';
 import { findByName as findStatusByName } from '../server/lib/statuses.js';
 import { findByEmail } from '../server/lib/users.js';
 import { getTestData, resetData, signIn } from './helpers/index.js';
@@ -17,14 +18,21 @@ describe('test tasks CRUD', () => {
   const testData = getTestData();
 
   // Pasa los nombres de las fixtures a los ids que espera el formulario.
-  const toFormData = async ({ statusName, executorEmail, ...task }) => {
+  const toFormData = async ({ statusName, executorEmail, labelNames = [], ...task }) => {
     const status = statusName ? await findStatusByName(app.db, statusName) : null;
     const executor = executorEmail ? await findByEmail(app.db, executorEmail) : null;
+    const labels = await Promise.all(labelNames.map((name) => findLabelByName(app.db, name)));
     return {
       ...task,
       statusId: status ? String(status.id) : '',
       executorId: executor ? String(executor.id) : '',
+      labels: labels.map(({ id }) => String(id)),
     };
+  };
+
+  const labelIdsOf = async (names) => {
+    const labels = await Promise.all(names.map((name) => findLabelByName(app.db, name)));
+    return labels.map(({ id }) => id).toSorted((a, b) => a - b);
   };
 
   const createOwnTask = async () => {
@@ -129,6 +137,7 @@ describe('test tasks CRUD', () => {
       executorId: Number(data.executorId),
       creatorId: currentUser.id,
     });
+    expect(await findLabelIds(app.db, task.id)).toEqual(await labelIdsOf(params.labelNames));
   });
 
   it('create with invalid data', async () => {
@@ -186,6 +195,9 @@ describe('test tasks CRUD', () => {
       executorId: null,
       creatorId: existingTask.creatorId,
     });
+    expect(await findLabelIds(app.db, existingTask.id)).toEqual(
+      await labelIdsOf(params.labelNames),
+    );
   });
 
   it('update with invalid data', async () => {
@@ -235,6 +247,36 @@ describe('test tasks CRUD', () => {
 
     expect(response.statusCode).toBe(302);
     expect(await findStatusByName(app.db, status.name)).toBeDefined();
+  });
+
+  it('show labels and select them when editing', async () => {
+    const label = await findLabelByName(app.db, 'funcionalidad');
+    const show = await app.inject({
+      method: 'GET',
+      url: app.reverse('task', { id: String(existingTask.id) }),
+      cookies,
+    });
+    expect(show.body).toContain(label.name);
+
+    const edit = await app.inject({
+      method: 'GET',
+      url: app.reverse('editTask', { id: String(existingTask.id) }),
+      cookies,
+    });
+    expect(edit.body).toContain('name="data[labels]" multiple');
+    expect(edit.body).toContain(`<option value="${label.id}" selected>`);
+  });
+
+  it('cannot delete a label used by a task', async () => {
+    const label = await findLabelByName(app.db, testData.labels.inUse.name);
+    const response = await app.inject({
+      method: 'DELETE',
+      url: app.reverse('label', { id: String(label.id) }),
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(302);
+    expect(await findLabelByName(app.db, label.name)).toBeDefined();
   });
 
   it('cannot delete a user with tasks', async () => {

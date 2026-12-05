@@ -51,18 +51,42 @@
       "name": "Escribir pruebas",
       "description": "Cubrir el CRUD de tareas",
       "statusName": "en pruebas",
-      "executorEmail": "nona_murray@yahoo.com"
+      "executorEmail": "nona_murray@yahoo.com",
+      "labelNames": [
+        "error",
+        "documentación"
+      ]
     },
     "updated": {
       "name": "Escribir más pruebas",
       "description": "",
-      "statusName": "terminado"
+      "statusName": "terminado",
+      "labelNames": [
+        "funcionalidad"
+      ]
     },
     "invalid": {
       "name": "",
       "description": "",
       "statusId": "",
       "executorId": ""
+    }
+  },
+  "labels": {
+    "existing": {
+      "name": "documentación"
+    },
+    "inUse": {
+      "name": "error"
+    },
+    "new": {
+      "name": "urgente"
+    },
+    "updated": {
+      "name": "mejora"
+    },
+    "invalid": {
+      "name": "  "
     }
   }
 }

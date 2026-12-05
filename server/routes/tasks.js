@@ -5,6 +5,7 @@ import i18next from 'i18next';
 import { create, findAll, findById, normalize, remove, update, validate } from '../lib/tasks.js';
 import { findAll as findAllStatuses } from '../lib/statuses.js';
 import { findAll as findAllUsers } from '../lib/users.js';
+import { findAll as findAllLabels } from '../lib/labels.js';
 import { requireNumericId, requireSignedIn } from '../lib/guards.js';
 
 export default (app) => {
@@ -22,8 +23,12 @@ export default (app) => {
 
   // Opciones de las listas de selección del formulario.
   const renderForm = async (reply, view, locals) => {
-    const [statuses, users] = await Promise.all([findAllStatuses(app.db), findAllUsers(app.db)]);
-    reply.render(view, { statuses, users, ...locals });
+    const [statuses, users, labels] = await Promise.all([
+      findAllStatuses(app.db),
+      findAllUsers(app.db),
+      findAllLabels(app.db),
+    ]);
+    reply.render(view, { statuses, users, labels, ...locals });
     return reply;
   };
 
@@ -43,7 +48,9 @@ export default (app) => {
     })
     .get('/tasks/:id/edit', { name: 'editTask', ...signedInWithId }, async (req, reply) => {
       const task = await loadTask(req);
-      return renderForm(reply, 'tasks/edit', { task });
+      // el formulario trabaja con los ids de las etiquetas
+      const formValues = { ...task, labels: task.labels.map(({ id }) => id) };
+      return renderForm(reply, 'tasks/edit', { task: formValues });
     })
     .post('/tasks', signedIn, async (req, reply) => {
       const data = normalize(req.body?.data);

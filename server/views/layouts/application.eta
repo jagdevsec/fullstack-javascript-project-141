@@ -14,6 +14,7 @@
           <% if (it.isAuthenticated()) { %>
           <li><a class="hover:underline" href="<%= it.route('statuses') %>"><%= it.t('layouts.application.statuses') %></a></li>
           <li><a class="hover:underline" href="<%= it.route('tasks') %>"><%= it.t('layouts.application.tasks') %></a></li>
+          <li><a class="hover:underline" href="<%= it.route('labels') %>"><%= it.t('layouts.application.labels') %></a></li>
           <% } %>
         </ul>
         <ul class="ml-auto flex flex-wrap items-center gap-4">

@@ -152,6 +152,13 @@ export default {
         createdAt: 'Created at',
         actions: 'Actions',
         newLink: 'Create task',
+        filter: {
+          status: 'Status',
+          executor: 'Executor',
+          label: 'Label',
+          isCreatorUser: 'Only my tasks',
+          submit: 'Show',
+        },
         editLink: 'Edit',
         deleteButton: 'Delete',
         new: {

@@ -2,7 +2,16 @@
 
 import _ from 'lodash';
 import i18next from 'i18next';
-import { create, findAll, findById, normalize, remove, update, validate } from '../lib/tasks.js';
+import {
+  create,
+  findAll,
+  findById,
+  normalize,
+  parseFilter,
+  remove,
+  update,
+  validate,
+} from '../lib/tasks.js';
 import { findAll as findAllStatuses } from '../lib/statuses.js';
 import { findAll as findAllUsers } from '../lib/users.js';
 import { findAll as findAllLabels } from '../lib/labels.js';
@@ -21,7 +30,7 @@ export default (app) => {
     return task;
   };
 
-  // Opciones de las listas de selección del formulario.
+  // Opciones de las listas de selección (formulario de la tarea y filtro).
   const renderForm = async (reply, view, locals) => {
     const [statuses, users, labels] = await Promise.all([
       findAllStatuses(app.db),
@@ -33,10 +42,10 @@ export default (app) => {
   };
 
   app
-    .get('/tasks', { name: 'tasks', ...signedIn }, async (_req, reply) => {
-      const tasks = await findAll(app.db);
-      reply.render('tasks/index', { tasks });
-      return reply;
+    .get('/tasks', { name: 'tasks', ...signedIn }, async (req, reply) => {
+      const filter = parseFilter(req.query, req.user.id);
+      const tasks = await findAll(app.db, filter);
+      return renderForm(reply, 'tasks/index', { tasks, filter });
     })
     .get('/tasks/new', { name: 'newTask', ...signedIn }, (_req, reply) =>
       renderForm(reply, 'tasks/new', { task: {} }),
